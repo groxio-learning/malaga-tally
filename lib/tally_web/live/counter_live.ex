@@ -2,18 +2,19 @@ defmodule TallyWeb.CounterLive do
   use TallyWeb, :live_view
 
   alias Tally.Counter
+  alias TallyWeb.CounterComponent
   import TallyWeb.CounterComponent
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, count: Counter.new())}
+    {
+      :ok,
+      socket
+      |> CounterComponent.mount()
+    }
   end
 
-  def handle_event("increment", _params, socket) do
-    {:noreply, update(socket, :count, &Counter.inc/1)}
-  end
-
-  def handle_event("decrement", _params, socket) do
-    {:noreply, update(socket, :count, &Counter.inc(&1, -1))}
+  def handle_event(event, %{"component" => "counter"}=params, socket) do
+    {:noreply, CounterComponent.handle_event(event, params, socket)}
   end
 
   def render(assigns) do
