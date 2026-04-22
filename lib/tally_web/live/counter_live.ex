@@ -2,6 +2,7 @@ defmodule TallyWeb.CounterLive do
   use TallyWeb, :live_view
 
   alias Tally.Counter
+  import TallyWeb.CounterComponent
 
   def mount(_params, _session, socket) do
     {:ok, assign(socket, count: Counter.new())}
@@ -18,11 +19,7 @@ defmodule TallyWeb.CounterLive do
   def render(assigns) do
     ~H"""
     <div class="flex flex-col items-center gap-6 mt-20">
-      <h1 class="text-4xl font-bold">{Counter.show(@count)}</h1>
-      <div class="flex gap-4">
-        <button phx-click="decrement" class="btn btn-outline">-</button>
-        <button phx-click="increment" class="btn btn-primary">+</button>
-      </div>
+      <.counter count={@count} />
     </div>
     """
   end
